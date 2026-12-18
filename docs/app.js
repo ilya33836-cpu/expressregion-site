@@ -11,6 +11,7 @@ document.querySelectorAll('.controls button').forEach((button,index)=>button.onc
 
 const toggleMenu=show=>{
  $('#links').classList.toggle('show',show)
+ $('.hero').classList.toggle('menu-open',show)
  $('#menu').setAttribute('aria-expanded',show)
  $('#menu').textContent=show?'×':'☰'
  const isRu=document.documentElement.lang==='ru'

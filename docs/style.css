@@ -91,11 +91,14 @@ a:focus-visible,button:focus-visible{outline:2px solid #f5ce83;outline-offset:3p
   header .languages{margin-left:auto}
   #menu{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;margin-left:4px;border:1px solid #ffffff85;border-radius:50%;color:#fff;font-size:20px;font-weight:600;line-height:1}
   #menu:hover{background:#ffffff20}
-  nav.show{position:absolute;top:calc(100% + 10px);left:0;z-index:5;display:flex;flex-direction:column;align-items:stretch;gap:4px;width:100%;padding:12px;border:1px solid #172f2520;border-radius:12px;background:var(--paper);color:var(--pine);box-shadow:0 12px 28px #080b0926}
-  nav.show a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:8px;color:var(--pine);font-size:16px;font-weight:600;text-decoration:none}
-  nav.show a:hover,nav.show a:focus-visible{background:#e8e4d7;color:var(--pine);text-decoration:none}
-  nav.show .compact-contact{justify-content:center;margin-top:4px;border-radius:999px;background:var(--pine);color:var(--paper)}
-  nav.show .compact-contact:hover,nav.show .compact-contact:focus-visible{background:#274b38;color:#fff;outline:2px solid #c69a50;outline-offset:2px}
+  nav.show{counter-reset:menu-item;position:absolute;top:calc(100% + 10px);left:0;z-index:5;display:flex;flex-direction:column;align-items:stretch;gap:0;width:100%;padding:14px 18px 18px;border:1px solid #172f251d;border-radius:7px;background:var(--paper);color:var(--pine);box-shadow:0 16px 34px #080b092e}
+  nav.show a{display:flex;align-items:center;min-height:54px;padding:0 10px;border-bottom:1px solid #172f2518;border-radius:0;color:var(--pine);font-size:16px;font-weight:500;text-decoration:none}
+  nav.show a:not(.compact-contact):before{counter-increment:menu-item;content:'0' counter(menu-item);min-width:28px;color:#a7742c;font-size:11px;font-weight:700;letter-spacing:.08em}
+  nav.show a:hover,nav.show a:focus-visible{background:#f0ede4;color:var(--pine);text-decoration:none}
+  nav.show .compact-contact{justify-content:space-between;margin-top:14px;padding:0 16px;border:0;border-radius:5px;background:#f5ce83;color:var(--pine);font-weight:700}
+  nav.show .compact-contact:after{content:'↗';font-size:18px}
+  nav.show .compact-contact:hover,nav.show .compact-contact:focus-visible{background:#e9bb6d;color:var(--pine);outline:2px solid #a7742c;outline-offset:2px}
+.hero.menu-open .intro .cta{visibility:hidden}
 }
 @media(max-width:760px){
   header{gap:8px}
@@ -104,11 +107,13 @@ a:focus-visible,button:focus-visible{outline:2px solid #f5ce83;outline-offset:3p
   .languages button{min-width:40px;padding:0 8px}
   #menu{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;margin-left:4px;border:1px solid #ffffff85;border-radius:50%;color:#fff;font-size:20px;font-weight:600;line-height:1}
   #menu:hover{background:#ffffff20}
-  nav.show{position:absolute;top:calc(100% + 10px);left:0;z-index:5;display:flex;flex-direction:column;align-items:stretch;gap:4px;width:100%;padding:12px;border:1px solid #172f2520;border-radius:12px;background:var(--paper);color:var(--pine);box-shadow:0 12px 28px #080b0926}
-  nav.show a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:8px;color:var(--pine);font-size:16px;font-weight:600;text-decoration:none}
-  nav.show a:hover,nav.show a:focus-visible{background:#e8e4d7;color:var(--pine);text-decoration:none}
-  nav.show .compact-contact{justify-content:center;margin-top:4px;border-radius:999px;background:var(--pine);color:var(--paper)}
-  nav.show .compact-contact:hover,nav.show .compact-contact:focus-visible{background:#274b38;color:#fff;outline:2px solid #c69a50;outline-offset:2px}
+  nav.show{counter-reset:menu-item;position:absolute;top:calc(100% + 10px);left:0;z-index:5;display:flex;flex-direction:column;align-items:stretch;gap:0;width:100%;padding:14px 18px 18px;border:1px solid #172f251d;border-radius:7px;background:var(--paper);color:var(--pine);box-shadow:0 16px 34px #080b092e}
+  nav.show a{display:flex;align-items:center;min-height:54px;padding:0 10px;border-bottom:1px solid #172f2518;border-radius:0;color:var(--pine);font-size:16px;font-weight:500;text-decoration:none}
+  nav.show a:not(.compact-contact):before{counter-increment:menu-item;content:'0' counter(menu-item);min-width:28px;color:#a7742c;font-size:11px;font-weight:700;letter-spacing:.08em}
+  nav.show a:hover,nav.show a:focus-visible{background:#f0ede4;color:var(--pine);text-decoration:none}
+  nav.show .compact-contact{justify-content:space-between;margin-top:14px;padding:0 16px;border:0;border-radius:5px;background:#f5ce83;color:var(--pine);font-weight:700}
+  nav.show .compact-contact:after{content:'↗';font-size:18px}
+  nav.show .compact-contact:hover,nav.show .compact-contact:focus-visible{background:#e9bb6d;color:var(--pine);outline:2px solid #a7742c;outline-offset:2px}
   .controls button{width:44px;height:44px}
   .pdf{gap:8px;padding:0 10px}
   .pdf svg{flex:none}
@@ -158,3 +163,4 @@ a:focus-visible,button:focus-visible{outline:2px solid #f5ce83;outline-offset:3p
   .intro{padding-bottom:14px}
   .bottom{padding-bottom:6px}
 }
+.hero.menu-open .intro .cta{visibility:hidden}
