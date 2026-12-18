@@ -13,10 +13,13 @@ const toggleMenu=show=>{
  $('#links').classList.toggle('show',show)
  $('#menu').setAttribute('aria-expanded',show)
  $('#menu').textContent=show?'×':'☰'
+ const isRu=document.documentElement.lang==='ru'
+ $('#menu').setAttribute('aria-label',show?(isRu?'Закрыть меню':'Close menu'):(isRu?'Меню':'Menu'))
 }
 $('#menu').onclick=()=>toggleMenu(!$('#links').classList.contains('show'))
 $('header').addEventListener('click',event=>{if(event.target.closest('a'))toggleMenu(false)})
-document.addEventListener('keydown',event=>{if(event.key==='Escape')toggleMenu(false)})
+document.addEventListener('click',event=>{if(!event.target.closest('header')&&$('#links').classList.contains('show'))toggleMenu(false)})
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&$('#links').classList.contains('show')){toggleMenu(false);$('#menu').focus()}})
 
 const translations=[]
 function bind(node,ru,property='textContent'){
@@ -39,7 +42,7 @@ for(const product of productData){
  const sample=document.createElement('div');sample.className='sample';sample.setAttribute('aria-hidden','true')
  const title=document.createElement('h3');title.textContent=product.name;bind(title,product.ru)
  const description=document.createElement('p');description.textContent=product.description;bind(description,product.ruDescription)
- const action=document.createElement('span');action.textContent='Contact us';bind(action,'Связаться с нами')
+ const action=document.createElement('span');action.className='product-action';action.textContent='Contact us';bind(action,'Связаться')
  link.append(sample,title,description,action)
  $('#list').append(link)
 }
@@ -77,5 +80,6 @@ for(const button of languages)button.onclick=()=>{
  localStorage.setItem('language',button.lang)
  languages.forEach(item=>item.setAttribute('aria-pressed',String(item===button)))
  translations.forEach(update=>update(button.lang==='ru'))
+ if($('#links').classList.contains('show'))toggleMenu(true)
 }
 if(localStorage.getItem('language')==='ru')languages[1].click()
