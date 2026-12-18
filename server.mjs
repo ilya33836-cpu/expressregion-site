@@ -14,6 +14,6 @@ createServer(async(req,res)=>{
   if(path==='/')path='/index.html'
   const type=types[path.split('.').pop()]
   if(!/^\/[\w-]+\.(html|css|js|jpg|svg|pdf)$/.test(path)||!type)return send(404)
-  return send(200,await readFile(join(import.meta.dirname,'public',path.slice(1))),type)
+  return send(200,await readFile(join(import.meta.dirname,'docs',path.slice(1))),type)
  }catch(error){send(error.code==='ENOENT'?404:500)}
 }).listen(Number(process.env.PORT||4186),process.env.HOST||'127.0.0.1')
