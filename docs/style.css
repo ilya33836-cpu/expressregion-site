@@ -99,7 +99,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #f5ce83;outline-offset:3p
   nav.show .compact-contact{min-height:52px;justify-content:space-between;margin-top:14px;padding:0 12px;border:1px solid var(--pine);border-radius:4px;background:transparent;color:var(--pine);font:600 15px/1.2 Arial,sans-serif}
   nav.show .compact-contact:after{content:'↗';display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f5ce83;color:var(--pine);font:18px Arial,sans-serif}
   nav.show .compact-contact:hover,nav.show .compact-contact:focus-visible{background:var(--pine);color:var(--paper);outline:2px solid #a7742c;outline-offset:2px}
-.hero.menu-open .intro{visibility:hidden}
+.hero.menu-open .intro{visibility:hidden;opacity:0!important;pointer-events:none;transition:none!important}
+.hero.menu-open .intro *{visibility:hidden!important;transition:none!important}
 }
 @media(max-width:760px){
   header{gap:8px}
@@ -165,4 +166,5 @@ a:focus-visible,button:focus-visible{outline:2px solid #f5ce83;outline-offset:3p
   .intro{padding-bottom:14px}
   .bottom{padding-bottom:6px}
 }
-.hero.menu-open .intro{visibility:hidden}
+.hero.menu-open .intro{visibility:hidden;opacity:0!important;pointer-events:none;transition:none!important}
+.hero.menu-open .intro *{visibility:hidden!important;transition:none!important}

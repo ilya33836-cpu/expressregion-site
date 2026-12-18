@@ -17,7 +17,13 @@ const toggleMenu=show=>{
  const isRu=document.documentElement.lang==='ru'
  $('#menu').setAttribute('aria-label',show?(isRu?'Закрыть меню':'Close menu'):(isRu?'Меню':'Menu'))
 }
-$('#menu').onclick=()=>toggleMenu(!$('#links').classList.contains('show'))
+$('#menu').addEventListener('pointerdown',event=>{
+ if(!event.isPrimary||event.button!==0)return
+ toggleMenu(!$('#links').classList.contains('show'))
+})
+$('#menu').onclick=event=>{
+ if(event.detail===0)toggleMenu(!$('#links').classList.contains('show'))
+}
 $('header').addEventListener('click',event=>{if(event.target.closest('a'))toggleMenu(false)})
 document.addEventListener('click',event=>{if(!event.target.closest('header')&&$('#links').classList.contains('show'))toggleMenu(false)})
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&$('#links').classList.contains('show')){toggleMenu(false);$('#menu').focus()}})
