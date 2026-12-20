@@ -77,6 +77,8 @@ bind($('#contact h2'),'Свяжитесь с нами')
 bind($('#contact>p'),'Напишите или позвоните нам, чтобы обсудить продукцию, условия поставки и сотрудничество.')
 bind($('.company-location'),'Санкт-Петербург, Россия')
 bind($('.company-contact-name'),'ООО «Экспресс Регион»')
+bind(document.querySelector('title'),'ООО «Экспресс Регион» — экспорт сельхозпродукции из России')
+bind($('meta[name="description"]'),'Свяжитесь с ООО «Экспресс Регион» по вопросам экспорта семян кориандра и льна, чечевицы и гороха из России.','content')
 group('.contact-label',['Компания','Электронная почта','Телефон','Мессенджеры'])
 bind($('footer').firstChild,'© ООО «Экспресс Регион» ')
 bind($('footer a[href="#home"]'),'Наверх ↑')
@@ -89,4 +91,5 @@ for(const button of languages)button.onclick=()=>{
  translations.forEach(update=>update(button.lang==='ru'))
  if($('#links').classList.contains('show'))toggleMenu(true)
 }
-if(localStorage.getItem('language')==='ru')languages[1].click()
+const initialLanguage=localStorage.getItem('language')==='en'?'en':'ru'
+document.querySelector(`.languages button[lang="${initialLanguage}"]`).click()
