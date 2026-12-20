@@ -1,13 +1,54 @@
 const $=selector=>document.querySelector(selector)
-const slides=document.querySelectorAll('.photos img')
+const slides=[...document.querySelectorAll('.photos img')]
 let current=0
-document.querySelectorAll('.controls button').forEach((button,index)=>button.onclick=()=>{
- slides[current].classList.remove('active')
- current=(current+(index?1:2))%slides.length
- slides[current].classList.add('active')
- $('output').textContent='0'+(current+1)
- $('.controls i').style.setProperty('--progress',100*(current+1)/slides.length+'%')
+let switching=false
+slides[0].addEventListener('error',()=>{
+ if(!slides[0].dataset.fallback)return
+ slides[0].src=slides[0].dataset.fallback
+ delete slides[0].dataset.fallback
+},{once:true})
+async function prepareSlide(slide){
+ if(slide.dataset.src){
+  slide.fetchPriority='low'
+  slide.src=slide.dataset.src
+  delete slide.dataset.src
+ }
+ const decode=async()=>{
+  if(typeof slide.decode==='function'){
+   try{await slide.decode();return slide.naturalWidth>0}catch{return false}
+  }
+  if(slide.complete)return slide.naturalWidth>0
+  return new Promise(resolve=>{
+   slide.addEventListener('load',()=>resolve(slide.naturalWidth>0),{once:true})
+   slide.addEventListener('error',()=>resolve(false),{once:true})
+  })
+ }
+ if(await decode())return true
+ if(slide.dataset.fallback){
+  slide.src=slide.dataset.fallback
+  delete slide.dataset.fallback
+  return decode()
+ }
+ return false
+}
+document.querySelectorAll('.controls button').forEach((button,index)=>button.onclick=async()=>{
+ if(switching)return
+ switching=true
+ const next=(current+(index?1:slides.length-1))%slides.length
+ if(await prepareSlide(slides[next])){
+  slides[current].classList.remove('active')
+  current=next
+  slides[current].classList.add('active')
+  $('output').textContent='0'+(current+1)
+  $('.controls i').style.setProperty('--progress',100*(current+1)/slides.length+'%')
+ }
+ switching=false
 })
+const warmSlider=()=>prepareSlide(slides[1]).then(()=>prepareSlide(slides[2]))
+window.addEventListener('load',()=>{
+ if('requestIdleCallback'in window)requestIdleCallback(()=>{void warmSlider()},{timeout:1200})
+ else setTimeout(()=>{void warmSlider()},500)
+},{once:true})
 
 const toggleMenu=show=>{
  $('#links').classList.toggle('show',show)
