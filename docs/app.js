@@ -86,10 +86,8 @@ bind($('footer a[href="#home"]'),'Наверх ↑')
 const languages=document.querySelectorAll('.languages button')
 for(const button of languages)button.onclick=()=>{
  document.documentElement.lang=button.lang
- localStorage.setItem('language',button.lang)
  languages.forEach(item=>item.setAttribute('aria-pressed',String(item===button)))
  translations.forEach(update=>update(button.lang==='ru'))
  if($('#links').classList.contains('show'))toggleMenu(true)
 }
-const initialLanguage=localStorage.getItem('language')==='en'?'en':'ru'
-document.querySelector(`.languages button[lang="${initialLanguage}"]`).click()
+document.querySelector('.languages button[lang="ru"]').click()
