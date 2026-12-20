@@ -202,3 +202,10 @@ a:focus-visible,button:focus-visible{outline:2px solid #f5ce83;outline-offset:3p
   0%{opacity:0;transform:translate3d(0,12px,-14px) rotateX(-7deg)}
   100%{opacity:1;transform:translate3d(0,0,0) rotateX(0)}
 }
+
+/* Use the paired trade arrows everywhere the brand mark appears. */
+.brand svg{width:42px;height:42px;flex:none;color:#fff2d8}
+#about svg{width:30px;height:30px;flex:none;color:var(--pine)}
+@media(max-width:980px){header .brand svg{width:32px;height:32px}}
+@media(max-width:760px){header .brand svg{width:28px;height:28px}}
+@media(max-width:380px){header .brand svg{width:24px;height:24px}}
