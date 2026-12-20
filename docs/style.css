@@ -104,8 +104,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #f5ce83;outline-offset:3p
 
 }
 @media(max-width:760px){
-  header{gap:8px}
-  header .brand{font-size:clamp(16px,5.3vw,21px)}
+  header{gap:4px}
+  header .brand{font-size:min(21px,calc(10vw - 20px));white-space:nowrap}
   .languages{gap:4px}
   .languages button{min-width:40px;padding:0 8px}
   #menu{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;margin-left:4px;border:1px solid #ffffff85;border-radius:50%;color:#fff;font-size:20px;font-weight:600;line-height:1}
@@ -139,7 +139,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #f5ce83;outline-offset:3p
   html[lang=ru] .pdf{font-size:12px}
 }
 @media(max-width:380px){
-  header .brand{gap:5px;font-size:16px}
+  header .brand{gap:5px;font-size:clamp(14px,calc(10vw - 18px),19px)}
   header .brand svg{width:22px}
   .languages button{min-width:36px;min-height:42px;padding:0 6px}
   #menu{flex-basis:42px;width:42px;height:42px;margin-left:0}
