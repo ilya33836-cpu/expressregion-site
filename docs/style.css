@@ -186,12 +186,19 @@ a:focus-visible,button:focus-visible{outline:2px solid #f5ce83;outline-offset:3p
 
 /* Let the mobile navigation glide into view; removing .show still closes it immediately. */
 @media(max-width:900px){
-  nav.show{transform-origin:top center;animation:mobile-menu-in .34s cubic-bezier(.2,.8,.2,1) both}
-  nav.show a{animation:mobile-menu-item-in .3s cubic-bezier(.2,.8,.2,1) both}
-  nav.show a:nth-child(1){animation-delay:.04s}
-  nav.show a:nth-child(2){animation-delay:.075s}
-  nav.show a:nth-child(3){animation-delay:.11s}
-  nav.show a:nth-child(4){animation-delay:.145s}
+  nav.show{perspective:900px;transform-origin:top center;backface-visibility:hidden;animation:mobile-menu-in .6s cubic-bezier(.16,1,.3,1) both}
+  nav.show a{transform-origin:top center;backface-visibility:hidden;animation:mobile-menu-item-in .48s cubic-bezier(.16,1,.3,1) both}
+  nav.show a:nth-child(1){animation-delay:.06s}
+  nav.show a:nth-child(2){animation-delay:.12s}
+  nav.show a:nth-child(3){animation-delay:.18s}
+  nav.show a:nth-child(4){animation-delay:.24s}
 }
-@keyframes mobile-menu-in{from{opacity:0;transform:translateY(-9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes mobile-menu-item-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mobile-menu-in{
+  0%{opacity:0;transform:perspective(900px) rotateX(-13deg) translate3d(0,-12px,-8px) scale(.97)}
+  72%{opacity:1;transform:perspective(900px) rotateX(1deg) translate3d(0,1px,0) scale(1.003)}
+  100%{opacity:1;transform:perspective(900px) rotateX(0) translate3d(0,0,0) scale(1)}
+}
+@keyframes mobile-menu-item-in{
+  0%{opacity:0;transform:translate3d(0,12px,-14px) rotateX(-7deg)}
+  100%{opacity:1;transform:translate3d(0,0,0) rotateX(0)}
+}
