@@ -4,11 +4,16 @@ let current=0
 let target=0
 const cover=slides[0]
 const products=$('#products')
-const showProducts=()=>products.style.setProperty('--samples','url("crops.jpg")')
+const samples='image-set(url("crops.avif") type("image/avif"),url("crops.jpg") type("image/jpeg"))'
+const showProducts=()=>products.style.setProperty('--samples',CSS.supports('background-image',samples)?samples:'url("crops.jpg")')
 
 async function prepareSlide(slide,priority){
  slide.fetchPriority=priority
- if(!slide.hasAttribute('src'))slide.src=slide.dataset.src
+ if(!slide.hasAttribute('src')){
+  const source=slide.previousElementSibling
+  source.srcset=source.dataset.srcset
+  slide.src=slide.dataset.src
+ }
  try{
   await slide.decode()
   return true
@@ -23,15 +28,19 @@ document.querySelectorAll('.controls button').forEach((button,index)=>button.onc
  const ready=await prepareSlide(slides[next],'high')
  if(target!==next)return
  if(!ready){target=current;return}
- slides[current].classList.remove('active')
+ slides[current].classList.remove('active','zoom')
  current=next
- slides[current].classList.add('active')
+ slides[current].classList.add('active','zoom')
  $('output').textContent='0'+(current+1)
  $('.controls i').style.setProperty('--progress',(current+1)/slides.length)
 })
 
 // Leave the connection free for the cover unless the visitor navigates immediately.
 const startGallery=()=>{
+ // Begin the first zoom only when the image is visible, including cache hits.
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(current===0)cover.classList.add('zoom')
+ }))
  showProducts()
  for(const slide of slides.slice(1)){
   if(!slide.hasAttribute('src'))prepareSlide(slide,'low')
