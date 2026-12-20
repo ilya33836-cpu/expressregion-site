@@ -5,7 +5,7 @@ import {join} from 'node:path'
 const types={html:'text/html; charset=utf-8',js:'text/javascript',css:'text/css',jpg:'image/jpeg',webp:'image/webp',svg:'image/svg+xml',pdf:'application/pdf'}
 createServer(async(req,res)=>{
  const send=(code,data='',type='text/plain')=>{
-  res.writeHead(code,{'Content-Type':type,'X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'"})
+  res.writeHead(code,{'Content-Type':type,'X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'"})
   res.end(data)
  }
  try{
