@@ -1,54 +1,48 @@
 const $=selector=>document.querySelector(selector)
 const slides=[...document.querySelectorAll('.photos img')]
 let current=0
-let switching=false
-slides[0].addEventListener('error',()=>{
- if(!slides[0].dataset.fallback)return
- slides[0].src=slides[0].dataset.fallback
- delete slides[0].dataset.fallback
-},{once:true})
-async function prepareSlide(slide){
- if(slide.dataset.src){
-  slide.fetchPriority='low'
-  slide.src=slide.dataset.src
-  delete slide.dataset.src
+let target=0
+const cover=slides[0]
+const products=$('#products')
+const showProducts=()=>products.style.setProperty('--samples','url("crops.jpg")')
+
+async function prepareSlide(slide,priority){
+ slide.fetchPriority=priority
+ if(!slide.hasAttribute('src'))slide.src=slide.dataset.src
+ try{
+  await slide.decode()
+  return true
+ }catch{
+  return slide.complete && slide.naturalWidth>0
  }
- const decode=async()=>{
-  if(typeof slide.decode==='function'){
-   try{await slide.decode();return slide.naturalWidth>0}catch{return false}
-  }
-  if(slide.complete)return slide.naturalWidth>0
-  return new Promise(resolve=>{
-   slide.addEventListener('load',()=>resolve(slide.naturalWidth>0),{once:true})
-   slide.addEventListener('error',()=>resolve(false),{once:true})
-  })
- }
- if(await decode())return true
- if(slide.dataset.fallback){
-  slide.src=slide.dataset.fallback
-  delete slide.dataset.fallback
-  return decode()
- }
- return false
 }
+
 document.querySelectorAll('.controls button').forEach((button,index)=>button.onclick=async()=>{
- if(switching)return
- switching=true
- const next=(current+(index?1:slides.length-1))%slides.length
- if(await prepareSlide(slides[next])){
-  slides[current].classList.remove('active')
-  current=next
-  slides[current].classList.add('active')
-  $('output').textContent='0'+(current+1)
-  $('.controls i').style.setProperty('--progress',100*(current+1)/slides.length+'%')
- }
- switching=false
+ const next=target=(target+(index?1:slides.length-1))%slides.length
+ if(next===current)return
+ const ready=await prepareSlide(slides[next],'high')
+ if(target!==next)return
+ if(!ready){target=current;return}
+ slides[current].classList.remove('active')
+ current=next
+ slides[current].classList.add('active')
+ $('output').textContent='0'+(current+1)
+ $('.controls i').style.setProperty('--progress',(current+1)/slides.length)
 })
-const warmSlider=()=>prepareSlide(slides[1]).then(()=>prepareSlide(slides[2]))
-window.addEventListener('load',()=>{
- if('requestIdleCallback'in window)requestIdleCallback(()=>{void warmSlider()},{timeout:1200})
- else setTimeout(()=>{void warmSlider()},500)
-},{once:true})
+
+// Leave the connection free for the cover unless the visitor navigates immediately.
+const startGallery=()=>{
+ showProducts()
+ for(const slide of slides.slice(1)){
+  if(!slide.hasAttribute('src'))prepareSlide(slide,'low')
+ }
+}
+if(cover.complete)startGallery()
+else{
+ cover.addEventListener('load',startGallery,{once:true})
+ cover.addEventListener('error',startGallery,{once:true})
+ window.addEventListener('scroll',showProducts,{once:true,passive:true})
+}
 
 const toggleMenu=show=>{
  $('#links').classList.toggle('show',show)
